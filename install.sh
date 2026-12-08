@@ -5071,8 +5071,11 @@ EOF
     
         mkdir -p "$BASE/tools/lmms"
     
-        chmod +x "$TMP_DIR/lmms.AppImage"
-        mv "$TMP_DIR/lmms.AppImage" "$BASE/tools/lmms/lmms"
+        LMMS_BIN="$BASE/tools/lmms/lmms"
+    
+        cp "$TMP_DIR/lmms.AppImage" "$LMMS_BIN"
+    
+        register_bin lmms "$LMMS_BIN" "LMMS" "AudioVideo;Audio;"
     
         echo "✅ LMMS installed successfully"
     '
