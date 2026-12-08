@@ -5036,9 +5036,48 @@ EOF
     sudo apt install -y obs-studio || echo "⚠️ OBS Studio install failed"
     '
     
+    # run_step "lmms" "LMMS Digital Audio Workstation" "is_installed lmms" '
+    # sudo apt install -y lmms || echo "⚠️ LMMS install failed"
+    # '
+
     run_step "lmms" "LMMS Digital Audio Workstation" "is_installed lmms" '
-    sudo apt install -y lmms || echo "⚠️ LMMS install failed"
-    '
+        API="https://api.github.com/repos/LMMS/lmms/releases/latest"
+    
+        echo "🌐 Fetching LMMS latest release..."
+    
+        LMMS_URL=$(curl -s "$API" | jq -r "
+          .assets[]
+          | select(.name != null)
+          | select(
+              (.name | ascii_downcase | contains(\"linux\")) and
+              (.name | ascii_downcase | endswith(\".appimage\"))
+            )
+          | .browser_download_url
+        " | head -n1)
+    
+        if [ -z "$LMMS_URL" ]; then
+            echo "⚠️ LMMS Linux AppImage not found"
+            echo "Available assets:"
+            curl -s "$API" | jq -r ".assets[].name"
+            return 1
+        fi
+    
+        echo "⬇️ Downloading: $LMMS_URL"
+    
+        safe_wget "$LMMS_URL" "$TMP_DIR/lmms.AppImage" || {
+            echo "⚠️ LMMS download failed"
+            return 1
+        }
+    
+        chmod +x "$TMP_DIR/lmms.AppImage"
+    
+        mkdir -p "$TMP_DIR/lmms"
+        mv "$TMP_DIR/lmms.AppImage" "$TMP_DIR/lmms/lmms"
+    
+        register_vst_bin lmms LMMS
+    
+        echo "✅ LMMS installed successfully"
+    '    
     
     run_step "audacity" "Audacity Audio Editor" "is_installed audacity" '
     sudo apt install -y audacity || echo "⚠️ Audacity install failed"
