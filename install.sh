@@ -5059,8 +5059,10 @@ EOF
         
         # DAW Plugin Versions (Run Carla inside other DAWs)
         sudo apt install -y carla-lv2 || echo "⚠️ Carla LV2 plugin install failed"
-        sudo apt install -y carla-vst || echo "⚠️ Carla VST plugin install failed"
-        
+        sudo apt install -y carla-vst || echo "⚠️ Carla VST plugin install failed"        
+    '
+    
+    run_step "carla-ext" "Carla Extended Setup" "is_installed carla-dev" '
         # Linux Plugin Bridges (Sandboxing & 32-bit support)
         sudo apt install -y carla-bridge-linux64 || echo "⚠️ Carla Linux 64-bit bridge install failed"
         sudo apt install -y carla-bridge-linux32 || echo "⚠️ Carla Linux 32-bit bridge install failed"
@@ -5074,7 +5076,7 @@ EOF
         # Optional Development Headers
         sudo apt install -y carla-dev || echo "⚠️ Carla dev headers install failed"
     '
-    
+        
     run_step "dexed" "Dexed" "is_installed dexed" '
         API="https://api.github.com/repos/asb2m10/dexed/releases/latest"
     
