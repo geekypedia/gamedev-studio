@@ -5069,15 +5069,13 @@ EOF
             return 1
         }
     
+        mkdir -p "$BASE/tools/lmms"
+    
         chmod +x "$TMP_DIR/lmms.AppImage"
-    
-        mkdir -p "$TMP_DIR/lmms"
-        mv "$TMP_DIR/lmms.AppImage" "$TMP_DIR/lmms/lmms"
-    
-        register_vst_bin lmms LMMS
+        mv "$TMP_DIR/lmms.AppImage" "$BASE/tools/lmms/lmms"
     
         echo "✅ LMMS installed successfully"
-    '    
+    '
     
     run_step "audacity" "Audacity Audio Editor" "is_installed audacity" '
     sudo apt install -y audacity || echo "⚠️ Audacity install failed"
