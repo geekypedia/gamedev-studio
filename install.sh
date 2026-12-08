@@ -5052,6 +5052,29 @@ EOF
     sudo apt install -y hydrogen hydrogen-drumkits || echo "⚠️ Hydrogen install failed"
     '
     
+    run_step "carla" "Carla" "is_installed carla" '
+        # Core Application & Shared Data
+        sudo apt install -y carla || echo "⚠️ Carla standalone install failed"
+        sudo apt install -y carla-data || echo "⚠️ Carla data install failed"
+        
+        # DAW Plugin Versions (Run Carla inside other DAWs)
+        sudo apt install -y carla-lv2 || echo "⚠️ Carla LV2 plugin install failed"
+        sudo apt install -y carla-vst || echo "⚠️ Carla VST plugin install failed"
+        
+        # Linux Plugin Bridges (Sandboxing & 32-bit support)
+        sudo apt install -y carla-bridge-linux64 || echo "⚠️ Carla Linux 64-bit bridge install failed"
+        sudo apt install -y carla-bridge-linux32 || echo "⚠️ Carla Linux 32-bit bridge install failed"
+        
+        # Windows Plugin Bridges (64-bit & 32-bit via Wine)
+        sudo apt install -y carla-bridge-win64 || echo "⚠️ Carla Windows 64-bit bridge install failed"
+        sudo apt install -y carla-bridge-wine64 || echo "⚠️ Carla Wine 64-bit bridge install failed"
+        sudo apt install -y carla-bridge-win32 || echo "⚠️ Carla Windows 32-bit bridge install failed"
+        sudo apt install -y carla-bridge-wine32 || echo "⚠️ Carla Wine 32-bit bridge install failed"
+        
+        # Optional Development Headers
+        sudo apt install -y carla-dev || echo "⚠️ Carla dev headers install failed"
+    '
+    
     run_step "dexed" "Dexed" "is_installed dexed" '
         API="https://api.github.com/repos/asb2m10/dexed/releases/latest"
     
